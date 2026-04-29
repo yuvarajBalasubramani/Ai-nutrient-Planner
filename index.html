@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Clinical Nutritionist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <svg class="logo-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"/><path d="M12 21v-9"/><path d="M12 12A9 9 0 0 1 3 3h18a9 9 0 0 1-9 9Z"/></svg>
+                <h1>AI Clinical Nutritionist</h1>
+            </div>
+            <p class="tagline">Intelligent, customized nutrition plans generated from your biometrics.</p>
+        </header>
+
+        <main>
+            <!-- Form Section -->
+            <section class="glass-card form-section" id="formSection">
+                <h2>Your Biometrics</h2>
+                <form id="nutritionForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age">Age (years)</label>
+                            <input type="number" id="age" required min="15" max="100" placeholder="e.g. 30">
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" required>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" required min="30" max="300" step="0.1" placeholder="e.g. 80">
+                        </div>
+                        <div class="form-group">
+                            <label for="height">Height (cm)</label>
+                            <input type="number" id="height" required min="100" max="250" placeholder="e.g. 180">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activity_level">Activity Level</label>
+                        <select id="activity_level" required>
+                            <option value="sedentary">Sedentary (Little/no exercise)</option>
+                            <option value="lightly_active">Lightly Active (1-3 days/week)</option>
+                            <option value="moderately_active">Moderately Active (3-5 days/week)</option>
+                            <option value="very_active">Very Active (6-7 days/week)</option>
+                            <option value="extra_active">Extra Active (Physical job)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="goal">Primary Goal</label>
+                            <select id="goal" required>
+                                <option value="weight_loss">Weight Loss (-500 kcal)</option>
+                                <option value="maintenance">Maintenance</option>
+                                <option value="muscle_gain">Muscle Gain (+300 kcal)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="diet_type">Diet Type</label>
+                            <select id="diet_type" required>
+                                <option value="balanced">Balanced (40C/30P/30F)</option>
+                                <option value="bodybuilding">Bodybuilding (High Protein)</option>
+                                <option value="keto">Ketogenic (High Fat, Low Carb)</option>
+                                <option value="vegan">Vegan</option>
+                                <option value="mediterranean">Mediterranean</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="allergyInput">Allergies & Restrictions (Optional)</label>
+                            <div class="tags-input-container">
+                                <input type="text" id="allergyInput" placeholder="Press Enter to add (e.g. nuts, dairy)">
+                                <div class="tags-container" id="tagsContainer"></div>
+                            </div>
+                        </div>
+                        <div class="form-group" style="justify-content: center;">
+                            <label class="toggle-container">
+                                <input type="checkbox" id="is_athlete">
+                                <span class="custom-toggle"></span>
+                                <span class="toggle-label-text" style="color: white; font-weight: 500;">Athlete Mode (Performance Focused)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="generate-btn" id="submitBtn">
+                        <span class="btn-text">Generate Meal Plan</span>
+                        <div class="spinner hidden" id="loadingSpinner"></div>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section hidden" id="resultsSection">
+                <div class="disclaimer-banner">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <p id="disclaimerText"></p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="glass-card stat-card">
+                        <h3>BMR</h3>
+                        <div class="stat-value"><span id="bmrValue">0</span> <span class="unit">kcal</span></div>
+                        <p class="stat-desc">Basal Metabolic Rate</p>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <h3>TDEE</h3>
+                        <div class="stat-value"><span id="tdeeValue">0</span> <span class="unit">kcal</span></div>
+                        <p class="stat-desc">Total Daily Energy Expenditure</p>
+                    </div>
+                    <div class="glass-card stat-card highlight">
+                        <h3>Target Goal</h3>
+                        <div class="stat-value"><span id="targetValue">0</span> <span class="unit">kcal</span></div>
+                        <p class="stat-desc">Calculated Daily Target</p>
+                    </div>
+                </div>
+
+                <div class="glass-card macros-card">
+                    <h3>Macronutrient Split</h3>
+                    <div class="macro-rings">
+                        <div class="macro-ring-container">
+                            <div class="circular-progress" id="proteinProgress">
+                                <span class="progress-value" id="proteinValue">0g</span>
+                            </div>
+                            <span class="macro-label">Protein</span>
+                        </div>
+                        <div class="macro-ring-container">
+                            <div class="circular-progress" id="carbsProgress">
+                                <span class="progress-value" id="carbsValue">0g</span>
+                            </div>
+                            <span class="macro-label">Carbs</span>
+                        </div>
+                        <div class="macro-ring-container">
+                            <div class="circular-progress" id="fatsProgress">
+                                <span class="progress-value" id="fatsValue">0g</span>
+                            </div>
+                            <span class="macro-label">Fats</span>
+                        </div>
+                    </div>
+                    <div class="total-calories-display">
+                        Total Plan Calories: <span id="planTotalCalories">0</span> kcal
+                    </div>
+                </div>
+
+                <div class="glass-card table-card">
+                    <h3>Detailed Meal Plan</h3>
+                    <div class="table-responsive">
+                        <table class="meal-table">
+                            <thead>
+                                <tr>
+                                    <th>Meal</th>
+                                    <th>Dish Info</th>
+                                    <th>Ingredients</th>
+                                    <th>Macros (P/C/F)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mealTableBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="glass-card recommendations-card" id="supplementsContainer">
+                    <div class="card-header">
+                        <h3>Recommended Supplements & Natural Foods</h3>
+                        <p class="stat-desc">Tailored to your biometrics and athletic goals</p>
+                    </div>
+                    <div class="recommendations-grid" id="recommendationsGrid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
